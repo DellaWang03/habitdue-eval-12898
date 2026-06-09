@@ -15,6 +15,12 @@
         <option value="{{ choice }}" {% if choice == tag %}selected{% endif %}>{{ choice|title }}</option>
       {% endfor %}
     </select>
+    <select name="due_status">
+      <option value="">All due statuses</option>
+      {% for choice in due_statuses %}
+        <option value="{{ choice }}" {% if choice == due_status %}selected{% endif %}>{{ choice|title }}</option>
+      {% endfor %}
+    </select>
     <button type="submit">Filter</button>
   </form>
 
@@ -31,6 +37,7 @@
     {% if q %}{% set _ = filter_params.update({"q": q}) %}{% endif %}
     {% if status %}{% set _ = filter_params.update({"status": status}) %}{% endif %}
     {% if tag %}{% set _ = filter_params.update({"tag": tag}) %}{% endif %}
+    {% if due_status %}{% set _ = filter_params.update({"due_status": due_status}) %}{% endif %}
     {% if page.has_prev %}
       <a href="{{ url_for('habits', page=page.prev_num, **filter_params) }}">Previous</a>
     {% else %}
