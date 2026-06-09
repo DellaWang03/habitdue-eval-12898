@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HabitBoard</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+      header { background: #0f766e; color: white; padding: 1rem 2rem; }
+      main { max-width: 920px; margin: 2rem auto; padding: 0 1rem; }
+      form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .75rem; margin-bottom: 1rem; }
+      input, select, button { border: 1px solid #cbd5e1; border-radius: .4rem; padding: .6rem .75rem; font: inherit; }
+      button { background: #0f766e; color: white; border-color: #0f766e; cursor: pointer; }
+      .habit-list { display: grid; gap: .75rem; }
+      .habit-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1rem; }
+      .habit-meta { color: #64748b; font-size: .92rem; }
+      .tag { display: inline-block; background: #e0f2fe; color: #075985; padding: .15rem .45rem; border-radius: 999px; margin-right: .25rem; }
+      .pager { display: flex; justify-content: space-between; margin-top: 1rem; }
+      .pager a { color: #0f766e; text-decoration: none; font-weight: 700; }
+      .empty { background: white; border: 1px dashed #94a3b8; border-radius: .75rem; padding: 1.5rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>HabitBoard</h1>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

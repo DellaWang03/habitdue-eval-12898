@@ -1,0 +1,12 @@
+<article class="habit-card">
+  <h2>{{ habit.name }}</h2>
+  <p class="habit-meta">
+    {{ habit.owner }} · {{ habit.status|title }} · {{ habit.streak }} day streak
+  </p>
+  <p>{{ habit.notes }}</p>
+  <p>
+    {% for tag in habit.tags %}
+      <span class="tag">{{ tag }}</span>
+    {% endfor %}
+  </p>
+</article>
